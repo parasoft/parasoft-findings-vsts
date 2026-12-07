@@ -29,7 +29,7 @@
         "publisher": "Julian Gruber",
         "repository": "https://github.com/juliangruber/balanced-match"
     },
-    "brace-expansion@1.1.22": {
+    "brace-expansion@2.1.8": {
         "licenses": "MIT",
         "publisher": "Julian Gruber",
         "repository": "https://github.com/juliangruber/brace-expansion"
@@ -48,11 +48,6 @@
         "licenses": "MIT",
         "publisher": "Felix Geisendörfer",
         "repository": "https://github.com/felixge/node-combined-stream"
-    },
-    "concat-map@0.0.1": {
-        "licenses": "MIT",
-        "publisher": "James Halliday",
-        "repository": "https://github.com/substack/node-concat-map"
     },
     "core-util-is@1.0.3": {
         "licenses": "MIT",
@@ -189,7 +184,7 @@
         "licenses": "MIT",
         "repository": "https://github.com/jshttp/mime-types"
     },
-    "minimatch@3.1.5": {
+    "minimatch@9.0.9": {
         "licenses": "ISC",
         "publisher": "Isaac Z. Schlueter",
         "repository": "https://github.com/isaacs/minimatch"

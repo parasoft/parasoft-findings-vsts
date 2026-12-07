@@ -64,5 +64,13 @@
     "jasmine": "^5.0.0",
     "jasmine-reporters": "^2.5.2",
     "nyc": "^18.0.0"
+  },
+  "overrides": {
+    "del-cli": {
+      "minimatch": "^8.0.7"
+    },
+    "eslint": {
+      "minimatch": "^8.0.7"
+    }
   }
 }

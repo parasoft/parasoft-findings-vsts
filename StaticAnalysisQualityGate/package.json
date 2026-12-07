@@ -33,5 +33,8 @@
     "azure-pipelines-task-lib": "^5.283.3",
     "jszip": "^3.10.1",
     "node-fetch": "^2.7.0"
+  },
+  "overrides": {
+    "minimatch": "^9.0.9"
   }
 }

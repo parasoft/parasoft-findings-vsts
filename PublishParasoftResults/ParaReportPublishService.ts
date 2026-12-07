@@ -22,12 +22,24 @@ import * as SaxonJS from 'saxon-js';
 import { URL } from 'url';
 import * as https from 'https';
 import * as axios from 'axios';
+import * as minimatch from 'minimatch';
 import {CoverageReportService} from "./CoverageReportService";
 import {StaticAnalysisReportService} from "./StaticAnalysisReportService";
 import {ParaReportPublishUtils} from "./ParaReportPublishUtils";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 (sax as any).MAX_BUFFER_LENGTH = 2 * 1024 * 1024 * 1024; // 2GB
+
+// Configure minimatch >= 4 defaults so azure-pipelines-task-lib handles Windows backslashes properly
+const configuredMinimatch = minimatch.defaults({
+    windowsPathsNoEscape: process.platform === 'win32',
+    optimizationLevel: 0
+});
+Object.assign(minimatch, {
+    Minimatch: configuredMinimatch.Minimatch,
+    match: configuredMinimatch.match,
+    filter: configuredMinimatch.filter
+});
 
 export interface ReadOnlyProperties {
     readonly [key: string]: string

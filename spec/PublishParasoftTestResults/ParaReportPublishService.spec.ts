@@ -924,4 +924,42 @@ describe("Parasoft findings Azure", () => {
             expect(result).toBeUndefined();
         });
     });
+
+    describe('tl.findMatch() compatibility with minimatch >= 9', () => {
+        let tempDir: string;
+
+        beforeEach(() => {
+            tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'parasoft-findmatch-'));
+        });
+
+        afterEach(() => {
+            fs.rmSync(tempDir, { recursive: true, force: true });
+        });
+
+        it('matches multi-line globs, exclusions, comments, and resists nested extglob ReDoS', () => {
+            const subDir = path.join(tempDir, 'sub', 'reports');
+            fs.mkdirSync(subDir, { recursive: true });
+            const reportXml = path.join(subDir, 'report.xml');
+            const excludedXml = path.join(subDir, 'report-ignore.xml');
+            const nonMatchingExtglob = path.join(subDir, 'a'.repeat(25) + 'c');
+            fs.writeFileSync(reportXml, '<report/>');
+            fs.writeFileSync(excludedXml, '<report/>');
+            fs.writeFileSync(nonMatchingExtglob, 'data');
+
+            (tl.getDelimitedInput as jasmine.Spy).and.returnValue([
+                '# comment line',
+                '**/rep*.xml',
+                '!**/report-ignore.xml',
+                '**/*(*(*(a|b)))'
+            ]);
+            (tl.getInput as jasmine.Spy).and.callFake((name: string) => name === 'searchFolder' ? tempDir : 'foobar');
+
+            const start = Date.now();
+            publisher = new ParaReportPublishService();
+            const elapsedMs = Date.now() - start;
+
+            expect(publisher.matchingInputReportFiles).toEqual([reportXml]);
+            expect(elapsedMs).toBeLessThan(2000);
+        });
+    });
 });

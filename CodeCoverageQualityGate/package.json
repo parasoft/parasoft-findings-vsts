@@ -37,5 +37,8 @@
     "node-fetch": "^2.7.0",
     "sax": "^1.2.4",
     "diff-match-patch": "^1.0.5"
+  },
+  "overrides": {
+    "minimatch": "^9.0.9"
   }
 }
