@@ -58,6 +58,9 @@
   ],
   "instanceNameFormat": "Parasoft Test Results Quality Gate - $(type) tests - $(threshold)",
   "execution": {
+    "Node24": {
+      "target": "TestResultsQualityGate.js"
+    },
     "Node20_1": {
       "target": "TestResultsQualityGate.js"
     },

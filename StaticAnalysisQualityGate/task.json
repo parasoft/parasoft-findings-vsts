@@ -70,6 +70,9 @@
   ],
   "instanceNameFormat": "Parasoft Static Analysis Quality Gate - $(type) $(severity)s - $(threshold)",
   "execution": {
+    "Node24": {
+      "target": "StaticAnalysisQualityGate.js"
+    },
     "Node20_1": {
       "target": "StaticAnalysisQualityGate.js"
     },

@@ -56,6 +56,9 @@
   ],
   "instanceNameFormat": "Parasoft Code Coverage Quality Gate - $(type) code lines - $(threshold)",
   "execution": {
+    "Node24": {
+      "target": "CodeCoverageQualityGate.js"
+    },
     "Node20_1": {
       "target": "CodeCoverageQualityGate.js"
     },
