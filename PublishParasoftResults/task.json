@@ -124,6 +124,9 @@
     ],
     "instanceNameFormat": "Publish Parasoft Results $(resultsFiles)",
     "execution": {
+        "Node24": {
+            "target": "publishtestresults.js"
+        },
         "Node20_1": {
             "target": "publishtestresults.js"
         },
